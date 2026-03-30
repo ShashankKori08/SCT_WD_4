@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Daily Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ===== HERO HEADER ===== -->
+  <header>
+    <div class="header-bg-orb orb1"></div>
+    <div class="header-bg-orb orb2"></div>
+    <div class="header-inner">
+
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon"><i class="fa-solid fa-calendar-check"></i></div>
+          <div class="brand-text">
+            <h1>Daily Planner</h1>
+            <p id="current-date"></p>
+          </div>
+        </div>
+        <button class="dark-toggle" id="darkToggle" title="Toggle Dark Mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+
+      <!-- Progress strip -->
+      <div class="header-progress">
+        <div class="hp-label">
+          <i class="fa-solid fa-bolt"></i>
+          <span id="progress-text">0 of 0 tasks completed</span>
+        </div>
+        <div class="hp-bar-wrap">
+          <div class="hp-bar" id="progress-bar"></div>
+        </div>
+      </div>
+
+      <!-- ===== TAB SWITCHER ===== -->
+      <div class="tab-switcher">
+        <div class="tab-track">
+          <div class="tab-glider" id="tab-glider"></div>
+          <button class="tab-btn active" id="tab-planner" data-tab="planner">
+            <i class="fa-solid fa-sun"></i>
+            <span>My Daily Planner</span>
+          </button>
+          <button class="tab-btn" id="tab-tasks" data-tab="tasks">
+            <i class="fa-solid fa-list-check"></i>
+            <span>My Tasks</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main>
+
+    <!-- ======== PANEL: DAILY PLANNER ======== -->
+    <div class="panel active" id="panel-planner">
+
+      <!-- Routine -->
+      <section class="card">
+        <div class="card-header">
+          <span class="card-title"><i class="fa-solid fa-sun"></i> Daily Routine</span>
+          <span class="badge" id="routine-badge">0 / 6</span>
+        </div>
+        <ul class="routine-list" id="routine-list"></ul>
+      </section>
+
+      <!-- Water Intake -->
+      <section class="card water-card">
+        <div class="card-header">
+          <span class="card-title"><i class="fa-solid fa-droplet"></i> Water Intake</span>
+          <span id="water-text" class="water-label">0 / 3 L</span>
+        </div>
+        <div class="water-actions">
+          <button class="btn-water" id="water-btn"><i class="fa-solid fa-plus"></i> 250 ml</button>
+          <button class="btn-water btn-reset" id="water-reset" title="Reset"><i class="fa-solid fa-rotate-left"></i></button>
+        </div>
+        <div class="progress-bar-wrap water-wrap">
+          <div class="progress-bar water-bar" id="water-bar"></div>
+        </div>
+        <div class="water-cups" id="water-cups"></div>
+      </section>
+
+    </div>
+
+    <!-- ======== PANEL: MY TASKS ======== -->
+    <div class="panel" id="panel-tasks">
+
+      <section class="card">
+        <div class="card-header">
+          <span class="card-title"><i class="fa-solid fa-list-check"></i> My Tasks</span>
+          <span class="badge tasks-badge" id="tasks-badge">0 tasks</span>
+        </div>
+        
+        <!-- Task Creation Form -->
+        <div class="task-form">
+          <div class="task-input-main">
+            <input type="text" id="task-input" placeholder="What needs to be done?" maxlength="80"/>
+          </div>
+          
+          <div class="task-datetime-row">
+            <div class="datetime-group">
+              <label><i class="fa-regular fa-calendar"></i> Due Date</label>
+              <input type="date" id="task-date" class="datetime-input"/>
+            </div>
+            <div class="datetime-group">
+              <label><i class="fa-regular fa-clock"></i> Due Time</label>
+              <input type="time" id="task-time" class="datetime-input"/>
+            </div>
+            <div class="priority-group">
+              <label><i class="fa-solid fa-flag"></i> Priority</label>
+              <select id="task-priority" class="priority-select">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="task-form-actions">
+            <button class="btn-add" id="add-btn">
+              <i class="fa-solid fa-plus"></i>
+              <span>Add Task</span>
+            </button>
+            <button class="btn-quick-add" id="quick-add-btn" title="Quick add without date/time">
+              <i class="fa-solid fa-bolt"></i>
+            </button>
+          </div>
+        </div>
+        
+        <ul class="task-list" id="task-list"></ul>
+        <div class="empty-state" id="empty-msg">
+          <i class="fa-regular fa-clipboard"></i>
+          <p>No tasks yet — add one above!</p>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- ===== EDIT MODAL ===== -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <i class="fa-solid fa-pen-to-square"></i>
+        <h3>Edit Task</h3>
+      </div>
+      <input type="text" id="edit-input" maxlength="80"/>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="modal-cancel">Cancel</button>
+        <button class="btn-save" id="modal-save"><i class="fa-solid fa-check"></i> Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
